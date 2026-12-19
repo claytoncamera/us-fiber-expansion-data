@@ -1,0 +1,72 @@
+name: CI guardrails
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Guardrail scan
+        run: python3 scripts/guardrail_check.py
+
+      - name: Validate JSON files
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          for p in sorted(pathlib.Path('.').rglob('*.json')):
+              if '.git' in p.parts:
+                  continue
+              json.loads(p.read_text(encoding='utf-8'))
+              print('valid JSON:', p)
+          for name, rows in (('us-fiber-expansion-2026', 52), ('florida-fiber-expansion-2026', 68)):
+              d = json.loads(pathlib.Path(f'data/{name}.json').read_text(encoding='utf-8'))
+              assert d['row_count'] == len(d['records']) == rows, (name, d['row_count'], len(d['records']))
+              print(name, 'JSON rows OK:', rows)
+          PY
+
+      - name: Validate CSV files and regenerate JSON copies
+        run: |
+          python3 - <<'PY'
+          import csv, hashlib, json, pathlib
+          for name, rows, cols in (('us-fiber-expansion-2026', 52, 24), ('florida-fiber-expansion-2026', 68, 18)):
+              p = pathlib.Path(f'data/{name}.csv')
+              with p.open(newline='', encoding='utf-8') as fh:
+                  r = csv.DictReader(fh)
+                  recs = list(r)
+              assert len(recs) == rows, (name, len(recs))
+              assert len(r.fieldnames) == cols, (name, len(r.fieldnames))
+              j = json.loads(pathlib.Path(f'data/{name}.json').read_text(encoding='utf-8'))
+              assert j['source_csv_sha256'] == hashlib.sha256(p.read_bytes()).hexdigest(), name + ' JSON sha mismatch'
+              print(name, 'CSV OK:', len(recs), 'rows,', len(r.fieldnames), 'columns')
+          PY
+          cp -r data /tmp/data-before
+          python3 scripts/build_json.py
+          diff -r /tmp/data-before data && echo 'JSON copies match the CSV sources'
+
+      - name: Validate Frictionless Data Package and CITATION.cff
+        run: |
+          pip install --quiet frictionless cffconvert
+          frictionless validate datapackage.json
+          cffconvert --validate
+
+      - name: Validate workflow YAML syntax
+        run: |
+          pip install --quiet pyyaml
+          python3 - <<'PY'
+          import yaml, pathlib
+          for p in sorted(pathlib.Path('.github/workflows').glob('*.yml')):
+              yaml.safe_load(p.read_text(encoding='utf-8'))
+              print('valid YAML:', p)
+          PY

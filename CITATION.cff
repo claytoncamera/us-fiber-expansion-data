@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use these datasets, please cite them as below."
+title: "U.S. Fiber Broadband Expansion & State Coverage Datasets"
+type: dataset
+authors:
+  - name: "Ascent Vision LLC"
+    website: "https://ascentvision.org/"
+    city: "Tallahassee"
+    country: US
+version: "2026.12.0"
+date-released: "2026-12-19"
+url: "https://ascentvision.org/research/us-fiber-expansion-2026/"
+repository-code: "https://github.com/claytoncamera/us-fiber-expansion-data"
+license: CC-BY-4.0
+abstract: >-
+  Fiber broadband availability for the United States by state (national row plus
+  the 50 states and the District of Columbia) and for Florida by county (state row
+  plus 67 counties), compiled by Ascent Vision LLC from FCC Broadband Data
+  Collection filings as of June 30, 2026, with a comparison to December 31, 2025,
+  and NTIA BEAD program allocations and locations.
+keywords:
+  - broadband
+  - fiber
+  - FCC Broadband Data Collection
+  - BEAD
+  - United States
+  - Florida
+  - open data

@@ -1,0 +1,380 @@
+{
+  "profile": "data-package",
+  "name": "us-fiber-expansion-data",
+  "title": "U.S. Fiber Broadband Expansion & State Coverage Datasets",
+  "description": "Fiber broadband availability for the United States by state and for Florida by county, compiled by Ascent Vision LLC from FCC Broadband Data Collection filings (availability as of June 30, 2026, with December 31, 2025 comparison) and NTIA BEAD program data.",
+  "homepage": "https://ascentvision.org/research/us-fiber-expansion-2026/",
+  "version": "2026.12.0",
+  "created": "2026-12-19T00:00:00Z",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "authors": [
+    {
+      "title": "Ascent Vision LLC",
+      "path": "https://ascentvision.org/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Ascent Vision LLC",
+      "path": "https://ascentvision.org/",
+      "role": "publisher"
+    }
+  ],
+  "keywords": [
+    "broadband",
+    "fiber",
+    "FCC BDC",
+    "BEAD",
+    "United States",
+    "Florida",
+    "open data"
+  ],
+  "sources": [
+    {
+      "title": "FCC Broadband Data Collection, National Broadband Map data downloads",
+      "path": "https://broadbandmap.fcc.gov/data-download/nationwide-data"
+    },
+    {
+      "title": "NTIA BEAD state allocations",
+      "path": "https://broadbandusa.ntia.gov/funding-programs/broadband-equity-access-and-deployment-program"
+    },
+    {
+      "title": "Ascent Vision research: Florida fiber expansion 2026",
+      "path": "https://ascentvision.org/research/florida-fiber-expansion-2026/"
+    }
+  ],
+  "resources": [
+    {
+      "name": "us_fiber_expansion_2026",
+      "title": "U.S. fiber availability by state, FCC June 2026, with BEAD allocations",
+      "path": "data/us-fiber-expansion-2026.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "CSV, byte-for-byte copy of the canonical file. 52 data rows: national row plus 50 states and the District of Columbia.",
+      "bytes": 81645,
+      "hash": "sha256:8c40404f57f1e4ba36ce0119dc8d0bcdf4be4b0731e16dfc415bef271e69fa86",
+      "sources": [
+        {
+          "title": "U.S. fiber availability by state, FCC June 2026, with BEAD allocations (canonical page)",
+          "path": "https://ascentvision.org/research/us-fiber-expansion-2026/"
+        }
+      ],
+      "dialect": {
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true,
+        "header": true
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "geography_type",
+            "type": "string",
+            "description": "Geography level of the row (National, State, or County)."
+          },
+          {
+            "name": "geography_id",
+            "type": "string",
+            "description": "FIPS code: 99 = United States, 2-digit state FIPS, 5-digit county FIPS. Stored as text to keep leading zeros."
+          },
+          {
+            "name": "geography_name",
+            "type": "string",
+            "description": "Name of the geography."
+          },
+          {
+            "name": "residential_units",
+            "type": "integer",
+            "description": "Residential Broadband Serviceable Locations (units), FCC BDC, current vintage."
+          },
+          {
+            "name": "fiber_share_25_3",
+            "type": "number",
+            "description": "Share (0-1) of residential units with fiber (FTTP, technology code 50) available at 25/3 Mbps or faster."
+          },
+          {
+            "name": "fiber_share_100_20",
+            "type": "number",
+            "description": "Share (0-1) of residential units with fiber available at 100/20 Mbps or faster."
+          },
+          {
+            "name": "fiber_share_1000_100",
+            "type": "number",
+            "description": "Share (0-1) of residential units with fiber available at 1000/100 Mbps or faster."
+          },
+          {
+            "name": "fiber_pct_25_3",
+            "type": "number",
+            "description": "fiber_share_25_3 expressed as a percentage."
+          },
+          {
+            "name": "fiber_pct_100_20",
+            "type": "number",
+            "description": "fiber_share_100_20 expressed as a percentage."
+          },
+          {
+            "name": "fiber_pct_1000_100",
+            "type": "number",
+            "description": "fiber_share_1000_100 expressed as a percentage."
+          },
+          {
+            "name": "fiber_units_100_20_calculated",
+            "type": "integer",
+            "description": "round(fiber_share_100_20 * residential_units)."
+          },
+          {
+            "name": "residential_units_prior",
+            "type": "integer",
+            "description": "Residential units, FCC BDC, prior vintage (December 31, 2025)."
+          },
+          {
+            "name": "fiber_share_100_20_prior",
+            "type": "number",
+            "description": "fiber_share_100_20 for the prior vintage (December 31, 2025)."
+          },
+          {
+            "name": "fiber_pct_100_20_prior",
+            "type": "number",
+            "description": "fiber_share_100_20_prior expressed as a percentage."
+          },
+          {
+            "name": "fiber_pp_change_100_20",
+            "type": "number",
+            "description": "Percentage-point change in fiber_share_100_20 from December 31, 2025 to June 30, 2026."
+          },
+          {
+            "name": "fcc_prior_vintage",
+            "type": "date",
+            "description": "Availability date of the prior FCC BDC vintage."
+          },
+          {
+            "name": "fcc_prior_file",
+            "type": "string",
+            "description": "FCC BDC source file name for the prior vintage."
+          },
+          {
+            "name": "bead_allocation_dollars",
+            "type": "number",
+            "description": "NTIA BEAD allocation for the state, in US dollars (announced June 26, 2023). Empty on the national row."
+          },
+          {
+            "name": "hq_state",
+            "type": "boolean",
+            "description": "true for Florida, the state where Ascent Vision LLC is based.",
+            "trueValues": [
+              "true"
+            ],
+            "falseValues": [
+              "false"
+            ]
+          },
+          {
+            "name": "fcc_vintage",
+            "type": "date",
+            "description": "Availability date of the current FCC BDC vintage."
+          },
+          {
+            "name": "fcc_file",
+            "type": "string",
+            "description": "FCC BDC source file name for the current vintage."
+          },
+          {
+            "name": "fcc_source",
+            "type": "string",
+            "description": "FCC National Broadband Map data download page."
+          },
+          {
+            "name": "bead_source",
+            "type": "string",
+            "description": "NTIA BEAD state allocation announcement."
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "description": "Source, vintage, and method notes for the row."
+          }
+        ],
+        "primaryKey": [
+          "geography_type",
+          "geography_id"
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "us_fiber_expansion_2026_json",
+      "title": "U.S. fiber availability by state, FCC June 2026, with BEAD allocations (JSON)",
+      "path": "data/us-fiber-expansion-2026.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "description": "JSON copy with metadata and the same 52 records.",
+      "bytes": 119602,
+      "hash": "sha256:b2b4b6060af9ecb72fba7fd0f9e48a2f441e2f223c3aafdf0e4f15287c8fc455",
+      "sources": [
+        {
+          "title": "U.S. fiber availability by state, FCC June 2026, with BEAD allocations (JSON) (canonical page)",
+          "path": "https://ascentvision.org/research/us-fiber-expansion-2026/"
+        }
+      ]
+    },
+    {
+      "name": "florida_fiber_expansion_2026",
+      "title": "Florida fiber availability by county, FCC June 2026, with BEAD fiber locations",
+      "path": "data/florida-fiber-expansion-2026.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "CSV, byte-for-byte copy of the canonical file. 68 data rows: Florida state row plus 67 counties.",
+      "bytes": 52333,
+      "hash": "sha256:b0ce6fcc2241c3e8123dff11e2c0cdf9231c5730dfe98c61adc1cca0104eef4f",
+      "sources": [
+        {
+          "title": "Florida fiber availability by county, FCC June 2026, with BEAD fiber locations (canonical page)",
+          "path": "https://ascentvision.org/research/florida-fiber-expansion-2026/"
+        }
+      ],
+      "dialect": {
+        "delimiter": ",",
+        "lineTerminator": "\r\n",
+        "quoteChar": "\"",
+        "doubleQuote": true,
+        "header": true
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "geography_type",
+            "type": "string",
+            "description": "Geography level of the row (National, State, or County)."
+          },
+          {
+            "name": "geography_id",
+            "type": "string",
+            "description": "FIPS code: 99 = United States, 2-digit state FIPS, 5-digit county FIPS. Stored as text to keep leading zeros."
+          },
+          {
+            "name": "geography_name",
+            "type": "string",
+            "description": "Name of the geography."
+          },
+          {
+            "name": "residential_units",
+            "type": "integer",
+            "description": "Residential Broadband Serviceable Locations (units), FCC BDC, current vintage."
+          },
+          {
+            "name": "fiber_share_25_3",
+            "type": "number",
+            "description": "Share (0-1) of residential units with fiber (FTTP, technology code 50) available at 25/3 Mbps or faster."
+          },
+          {
+            "name": "fiber_share_100_20",
+            "type": "number",
+            "description": "Share (0-1) of residential units with fiber available at 100/20 Mbps or faster."
+          },
+          {
+            "name": "fiber_share_1000_100",
+            "type": "number",
+            "description": "Share (0-1) of residential units with fiber available at 1000/100 Mbps or faster."
+          },
+          {
+            "name": "fiber_pct_25_3",
+            "type": "number",
+            "description": "fiber_share_25_3 expressed as a percentage."
+          },
+          {
+            "name": "fiber_pct_100_20",
+            "type": "number",
+            "description": "fiber_share_100_20 expressed as a percentage."
+          },
+          {
+            "name": "fiber_pct_1000_100",
+            "type": "number",
+            "description": "fiber_share_1000_100 expressed as a percentage."
+          },
+          {
+            "name": "fiber_units_100_20_calculated",
+            "type": "integer",
+            "description": "round(fiber_share_100_20 * residential_units)."
+          },
+          {
+            "name": "bead_provisional_locations",
+            "type": "integer",
+            "description": "Provisional BEAD-eligible locations in the geography (FloridaCommerce provisional award tracker)."
+          },
+          {
+            "name": "bead_fiber_locations",
+            "type": "integer",
+            "description": "Provisional BEAD locations with fiber technology (code 50)."
+          },
+          {
+            "name": "hq_county",
+            "type": "boolean",
+            "description": "true for Leon County, the Florida county where Ascent Vision LLC is based.",
+            "trueValues": [
+              "true"
+            ],
+            "falseValues": [
+              "false"
+            ]
+          },
+          {
+            "name": "fcc_vintage",
+            "type": "date",
+            "description": "Availability date of the current FCC BDC vintage."
+          },
+          {
+            "name": "fcc_file",
+            "type": "string",
+            "description": "FCC BDC source file name for the current vintage."
+          },
+          {
+            "name": "fcc_source",
+            "type": "string",
+            "description": "FCC National Broadband Map data download page."
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "description": "Source, vintage, and method notes for the row."
+          }
+        ],
+        "primaryKey": [
+          "geography_type",
+          "geography_id"
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "florida_fiber_expansion_2026_json",
+      "title": "Florida fiber availability by county, FCC June 2026, with BEAD fiber locations (JSON)",
+      "path": "data/florida-fiber-expansion-2026.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "description": "JSON copy with metadata and the same 68 records.",
+      "bytes": 88815,
+      "hash": "sha256:a23f67626e032480c99d4165ad77cb86216f3e43120768a92cd24d8066a174e4",
+      "sources": [
+        {
+          "title": "Florida fiber availability by county, FCC June 2026, with BEAD fiber locations (JSON) (canonical page)",
+          "path": "https://ascentvision.org/research/florida-fiber-expansion-2026/"
+        }
+      ]
+    }
+  ]
+}
