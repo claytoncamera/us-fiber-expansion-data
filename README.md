@@ -1,5 +1,7 @@
 # U.S. Fiber Broadband Expansion & State Coverage Datasets
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25432129.svg)](https://doi.org/10.5281/zenodo.25432129)
+
 Open data compiled by **Ascent Vision LLC** (Tallahassee, FL) from public FCC Broadband Data Collection (BDC) filings and NTIA Broadband Equity, Access, and Deployment (BEAD) program data.
 
 Canonical research pages:
@@ -92,6 +94,38 @@ Suggested citations:
 
 - Ascent Vision LLC. *U.S. fiber availability by state, June 2026.* ascentvision.org/research/us-fiber-expansion-2026/. Accessed [date].
 - Ascent Vision LLC. *Florida fiber availability by county, June 2026.* ascentvision.org/research/florida-fiber-expansion-2026/. Accessed [date].
+
+This archive is deposited on Zenodo. Use the Concept DOI to cite all versions; use the Version DOI to cite a specific release.
+
+- Concept DOI (all versions): [10.5281/zenodo.25432129](https://doi.org/10.5281/zenodo.25432129)
+- Version DOI (`v2026.12`): [10.5281/zenodo.25432130](https://doi.org/10.5281/zenodo.25432130) ([Zenodo record](https://zenodo.org/records/25432130))
+
+BibTeX (all versions):
+
+```bibtex
+@misc{ascent_vision_2026_us_fiber_expansion,
+  author    = {{Ascent Vision LLC}},
+  title     = {U.S. Fiber Broadband Expansion \& State Coverage Datasets},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25432129},
+  url       = {https://doi.org/10.5281/zenodo.25432129}
+}
+```
+
+BibTeX (`v2026.12`):
+
+```bibtex
+@misc{ascent_vision_2026_us_fiber_expansion_v2026_12,
+  author    = {{Ascent Vision LLC}},
+  title     = {U.S. Fiber Broadband Expansion \& State Coverage Datasets},
+  year      = {2026},
+  version   = {v2026.12},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25432130},
+  url       = {https://doi.org/10.5281/zenodo.25432130}
+}
+```
 
 Machine-readable citation metadata: [`CITATION.cff`](CITATION.cff).
 

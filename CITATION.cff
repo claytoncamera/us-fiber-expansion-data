@@ -26,3 +26,11 @@ keywords:
   - United States
   - Florida
   - open data
+doi: "10.5281/zenodo.25432129"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25432129"
+    description: "Concept DOI representing all versions"
+  - type: doi
+    value: "10.5281/zenodo.25432130"
+    description: "Version DOI for release v2026.12"
