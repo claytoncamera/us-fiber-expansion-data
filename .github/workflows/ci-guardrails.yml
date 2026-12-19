@@ -57,9 +57,13 @@ jobs:
 
       - name: Validate Frictionless Data Package and CITATION.cff
         run: |
-          pip install --quiet frictionless cffconvert
-          frictionless validate datapackage.json
-          cffconvert --validate
+          # frictionless and cffconvert need different ruamel.yaml versions, so install them in separate virtualenvs.
+          python3 -m venv /tmp/venv-frictionless
+          /tmp/venv-frictionless/bin/pip install --quiet frictionless
+          /tmp/venv-frictionless/bin/frictionless validate datapackage.json
+          python3 -m venv /tmp/venv-cffconvert
+          /tmp/venv-cffconvert/bin/pip install --quiet cffconvert
+          /tmp/venv-cffconvert/bin/cffconvert --validate
 
       - name: Validate workflow YAML syntax
         run: |
