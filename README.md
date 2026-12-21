@@ -9,6 +9,11 @@ Canonical research pages:
 - U.S. fiber availability by state, June 2026: <https://ascentvision.org/research/us-fiber-expansion-2026/>
 - Florida fiber availability by county, June 2026: <https://ascentvision.org/research/florida-fiber-expansion-2026/>
 
+Also mirrored on:
+
+- Hugging Face: <https://huggingface.co/datasets/ascentvision/us-fiber-expansion-data>
+- Kaggle: <https://www.kaggle.com/datasets/claytoncamera/us-fiber-expansion-data>
+
 ## Datasets
 
 | File | Data rows | Scope |
@@ -98,7 +103,7 @@ Suggested citations:
 This archive is deposited on Zenodo. Use the Concept DOI to cite all versions; use the Version DOI to cite a specific release.
 
 - Concept DOI (all versions): [10.5281/zenodo.25432129](https://doi.org/10.5281/zenodo.25432129)
-- Version DOI (`v2026.12`): [10.5281/zenodo.25432130](https://doi.org/10.5281/zenodo.25432130) ([Zenodo record](https://zenodo.org/records/25432130))
+- Version DOI (`v2026.12.2`): [10.5281/zenodo.25455564](https://doi.org/10.5281/zenodo.25455564) ([Zenodo record](https://zenodo.org/records/25455564))
 
 BibTeX (all versions):
 
@@ -113,17 +118,17 @@ BibTeX (all versions):
 }
 ```
 
-BibTeX (`v2026.12`):
+BibTeX (`v2026.12.2`):
 
 ```bibtex
-@misc{ascent_vision_2026_us_fiber_expansion_v2026_12,
+@misc{ascent_vision_2026_us_fiber_expansion_v2026_12_2,
   author    = {{Ascent Vision LLC}},
   title     = {U.S. Fiber Broadband Expansion \& State Coverage Datasets},
   year      = {2026},
-  version   = {v2026.12},
+  version   = {v2026.12.2},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25432130},
-  url       = {https://doi.org/10.5281/zenodo.25432130}
+  doi       = {10.5281/zenodo.25455564},
+  url       = {https://doi.org/10.5281/zenodo.25455564}
 }
 ```
 

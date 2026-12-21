@@ -7,7 +7,7 @@ authors:
     website: "https://ascentvision.org/"
     city: "Tallahassee"
     country: US
-version: "2026.12.0"
+version: "2026.12.2"
 date-released: "2026-12-19"
 url: "https://ascentvision.org/research/us-fiber-expansion-2026/"
 repository-code: "https://github.com/claytoncamera/us-fiber-expansion-data"
@@ -32,5 +32,11 @@ identifiers:
     value: "10.5281/zenodo.25432129"
     description: "Concept DOI representing all versions"
   - type: doi
-    value: "10.5281/zenodo.25432130"
-    description: "Version DOI for release v2026.12"
+    value: "10.5281/zenodo.25455564"
+    description: "Version DOI for release v2026.12.2"
+  - type: url
+    value: "https://huggingface.co/datasets/ascentvision/us-fiber-expansion-data"
+    description: "Hugging Face mirror"
+  - type: url
+    value: "https://www.kaggle.com/datasets/claytoncamera/us-fiber-expansion-data"
+    description: "Kaggle mirror"
